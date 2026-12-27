@@ -126,6 +126,13 @@ const apiFetch = async (url, options = {}) => {
       throw new Error('Incorrect email or password.');
     }
     if (response.status >= 500) {
+      const safeServerMessages = {
+        DATABASE_CONFIG_MISSING: 'The database is not configured on the server. Please contact the administrator.',
+        AUTH_CONFIG_MISSING: 'Authentication is not configured on the server. Please contact the administrator.',
+      };
+      if (safeServerMessages[data.code]) {
+        throw new Error(safeServerMessages[data.code]);
+      }
       throw new Error('Something went wrong. Please try again.');
     }
     throw new Error(data.message || `Request failed (${response.status})`);

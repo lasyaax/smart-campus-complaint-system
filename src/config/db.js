@@ -11,9 +11,9 @@ const connectDB = async () => {
   const mongoURI = process.env.MONGO_URI;
 
   if (!mongoURI) {
-    throw new Error(
-      'MONGO_URI is not defined in environment variables. Configure your MongoDB Atlas URI in .env.'
-    );
+    const error = new Error('MONGO_URI is not configured.');
+    error.code = 'DATABASE_CONFIG_MISSING';
+    throw error;
   }
 
   if (/\s|--apiVersion|--username|--password/i.test(mongoURI)) {

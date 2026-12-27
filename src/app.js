@@ -47,7 +47,15 @@ app.use(express.json({ limit: '10kb' }));
 // The cached connector reuses warm-instance connections and coalesces concurrent
 // cold-start requests. Unit tests intentionally skip this connection middleware.
 if (process.env.NODE_ENV !== 'test') {
-  app.use('/api', (_req, _res, next) => {
+  app.use('/api', (req, res, next) => {
+    if (!process.env.JWT_SECRET) {
+      return res.status(503).json({
+        success: false,
+        code: 'AUTH_CONFIG_MISSING',
+        message: 'Authentication is not configured for this deployment.',
+      });
+    }
+
     connectDB().then(() => next()).catch(next);
   });
 }

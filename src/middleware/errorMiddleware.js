@@ -18,6 +18,13 @@ const errorHandler = (err, _req, res, _next) => {
   let statusCode = err.statusCode || 500;
   let message = err.message || 'Internal Server Error';
   let errors;
+  let publicCode;
+
+  if (err.code === 'DATABASE_CONFIG_MISSING') {
+    statusCode = 503;
+    publicCode = 'DATABASE_CONFIG_MISSING';
+    message = 'Database is not configured for this deployment.';
+  }
 
   // Mongoose invalid ObjectId
   if (err.name === 'CastError') {
@@ -51,6 +58,8 @@ const errorHandler = (err, _req, res, _next) => {
     success: false,
     message,
   };
+
+  if (publicCode) response.code = publicCode;
 
   if (errors) {
     response.errors = errors;
