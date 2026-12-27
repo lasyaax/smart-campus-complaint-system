@@ -4,6 +4,7 @@ const cors = require('cors');
 const helmet = require('helmet');
 const morgan = require('morgan');
 const mongoose = require('mongoose');
+const connectDB = require('./config/db');
 
 const authRoutes = require('./routes/authRoutes');
 const userRoutes = require('./routes/userRoutes');
@@ -40,6 +41,16 @@ if (process.env.NODE_ENV !== 'test') {
 
 // 4. Body parser with size limit to prevent overly large JSON payloads
 app.use(express.json({ limit: '10kb' }));
+
+// Local startup connects before listening. Vercel invokes the exported Express
+// app directly, so ensure the database is ready for API requests in that runtime.
+// The cached connector reuses warm-instance connections and coalesces concurrent
+// cold-start requests. Unit tests intentionally skip this connection middleware.
+if (process.env.NODE_ENV !== 'test') {
+  app.use('/api', (_req, _res, next) => {
+    connectDB().then(() => next()).catch(next);
+  });
+}
 
 // 5. Health-check endpoint (useful for evaluators & monitoring)
 app.get('/api/health', (_req, res) => {

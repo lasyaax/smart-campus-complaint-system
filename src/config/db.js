@@ -1,4 +1,6 @@
 const mongoose = require('mongoose');
+let connectionPromise = null;
+let listenersRegistered = false;
 
 /**
  * Establishes connection between the Express application and MongoDB using Mongoose.
@@ -20,24 +22,37 @@ const connectDB = async () => {
     );
   }
 
-  // Register connection lifecycle listeners for clear observability in logs
-  mongoose.connection.on('connected', () => {
-    console.log('MongoDB connected.');
-  });
+  if (mongoose.connection.readyState === 1) return mongoose.connection;
+  if (connectionPromise) return connectionPromise;
 
-  mongoose.connection.on('error', (err) => {
-    console.error(`MongoDB connection error: ${err.message}`);
-  });
+  if (!listenersRegistered) {
+    // Register connection lifecycle listeners once for clear observability in logs.
+    mongoose.connection.on('connected', () => {
+      console.log('MongoDB connected.');
+    });
 
-  mongoose.connection.on('disconnected', () => {
-    console.warn('MongoDB disconnected');
-  });
+    mongoose.connection.on('error', (err) => {
+      console.error(`MongoDB connection error: ${err.message}`);
+    });
 
-  await mongoose.connect(mongoURI, {
-    serverSelectionTimeoutMS: 10000, // Fail fast if cluster is unreachable or IP is not whitelisted
-  });
+    mongoose.connection.on('disconnected', () => {
+      connectionPromise = null;
+      console.warn('MongoDB disconnected');
+    });
+    listenersRegistered = true;
+  }
 
-  return mongoose.connection;
+  connectionPromise = mongoose
+    .connect(mongoURI, {
+      serverSelectionTimeoutMS: 10000, // Fail fast if cluster is unreachable or IP is not whitelisted
+    })
+    .then(() => mongoose.connection)
+    .catch((error) => {
+      connectionPromise = null;
+      throw error;
+    });
+
+  return connectionPromise;
 };
 
 module.exports = connectDB;
