@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f4f7fb" />
+  <title>Smart Campus | Complaint &amp; Service Management</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="false"></div>
+
+  <main id="landing-view" class="landing-view">
+    <header class="landing-nav-wrap">
+      <nav id="landing-nav" class="landing-nav" aria-label="Home navigation">
+        <a class="brand-lockup landing-brand" href="/" data-route="/" aria-label="Smart Campus home"><span class="brand-mark" aria-hidden="true">SC</span><span class="brand-copy"><strong>Smart Campus</strong><small>Service portal</small></span></a>
+        <div class="landing-links"><a href="#features">Features</a><a href="#how-it-works">How it works</a><a href="#roles">For your role</a></div>
+        <div class="landing-nav-actions"><a id="landing-signin-btn" class="landing-signin" href="/login" data-route="/login">Sign in</a><a class="btn btn-primary landing-nav-cta" href="/register" data-route="/register">Get started <span aria-hidden="true">→</span></a><button id="landing-menu-btn" class="landing-menu-btn" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button></div>
+      </nav>
+    </header>
+
+    <section class="landing-hero" aria-labelledby="landing-title">
+      <div class="landing-hero-copy"><p class="eyebrow"><span class="live-dot"></span> CAMPUS SERVICES, CONNECTED</p><h1 id="landing-title">Your campus.<br /><span>Your voice.</span><br />Better services.</h1><p class="landing-lede">Report campus issues, track complaints, and stay connected with campus support from one simple platform.</p><div class="landing-hero-actions"><a id="landing-report-btn" class="btn btn-primary landing-primary-cta" href="/login" data-route="/login">Report an issue <span aria-hidden="true">→</span></a><a id="landing-secondary-btn" class="btn btn-secondary landing-secondary-cta" href="/login" data-route="/login">Sign in</a></div><div class="hero-trust"><div class="trust-avatars" aria-hidden="true"><span>S</span><span>F</span><span>A</span></div><span>One clear place for the whole campus community</span></div></div>
+      <div class="landing-art" aria-label="Illustration of a campus service request moving through its workflow" role="img"><div class="landing-art-glow"></div><div class="landing-art-grid"></div><div class="landing-campus-building"><div class="landing-building-roof"></div><div class="landing-building-face"><i></i><i></i><i></i><i></i><i></i><i></i><b></b></div><div class="landing-building-steps"></div></div><div class="landing-art-leaf leaf-a"></div><div class="landing-art-leaf leaf-b"></div><div class="landing-float-card float-request"><span class="float-icon">✓</span><span><b>Request submitted</b><small>Classroom · Building A</small></span></div><div class="landing-float-card float-progress"><span class="float-progress-icon">↗</span><span><b>In progress</b><small>Campus support is on it</small></span></div><div class="landing-art-caption"><span class="live-dot"></span> A connected campus, working together</div></div>
+    </section>
+
+    <section id="features" class="landing-section features-section"><div class="landing-section-heading"><p class="eyebrow">BUILT FOR CAMPUS LIFE</p><h2>Good support should feel simple.</h2><p>From the first report to the final update, Smart Campus keeps every step clear.</p></div><div class="feature-grid"><article class="feature-card"><span class="feature-icon feature-blue" aria-hidden="true">↗</span><p class="eyebrow">01 / REPORT</p><h3>Easy complaint reporting</h3><p>Share what needs attention with the right details, location, and priority.</p></article><article class="feature-card"><span class="feature-icon feature-violet" aria-hidden="true">◷</span><p class="eyebrow">02 / TRACK</p><h3>Real-time tracking</h3><p>Follow each request as it moves from submission through resolution.</p></article><article class="feature-card"><span class="feature-icon feature-green" aria-hidden="true">◎</span><p class="eyebrow">03 / SUPPORT</p><h3>Faster campus support</h3><p>Staff can review assigned work and keep progress moving in one workspace.</p></article><article class="feature-card"><span class="feature-icon feature-amber" aria-hidden="true">⌁</span><p class="eyebrow">04 / UPDATE</p><h3>Transparent updates</h3><p>Students and service teams share a clear view of request status and progress.</p></article></div></section>
+
+    <section id="how-it-works" class="landing-section how-section"><div class="landing-section-heading"><p class="eyebrow">A CLEAR PATH FORWARD</p><h2>From issue to resolution.</h2><p>Four simple steps keep the campus community in the loop.</p></div><ol class="steps-grid"><li><span class="step-number">01</span><div class="step-line"></div><h3>Submit a complaint</h3><p>Describe the issue and where it is happening.</p><a id="workflow-step-1" class="step-action" href="/login?next=%2Fcomplaints%2Fnew" data-route="/login?next=%2Fcomplaints%2Fnew">Sign in to submit <span aria-hidden="true">→</span></a></li><li><span class="step-number">02</span><div class="step-line"></div><h3>Staff reviews it</h3><p>The request reaches the right campus support team.</p><a id="workflow-step-2" class="step-action" href="/login?next=%2Fstaff" data-route="/login?next=%2Fstaff">Staff sign in <span aria-hidden="true">→</span></a></li><li id="status-workflow"><span class="step-number">03</span><div class="step-line"></div><h3>Issue gets resolved</h3><p>Staff update the status as work moves forward.</p><div id="workflow-live-status" class="workflow-statuses" aria-label="Live complaint status history"><span>Sign in to see live complaint status updates.</span></div><a id="workflow-step-3" class="step-action" href="/login?next=%2Fcomplaints" data-route="/login?next=%2Fcomplaints">See complaint updates <span aria-hidden="true">→</span></a></li><li><span class="step-number">04</span><div class="step-line"></div><h3>Track the result</h3><p>See the latest update and resolution details.</p><a id="workflow-step-4" class="step-action" href="/login?next=%2Fcomplaints" data-route="/login?next=%2Fcomplaints">Sign in to track <span aria-hidden="true">→</span></a></li></ol></section>
+
+    <section class="landing-metrics" aria-label="Portal capabilities"><div class="metric-item"><strong id="landing-total-complaints">—</strong><span id="landing-total-label">Your requests · sign in for live activity</span></div><div class="metric-divider"></div><div class="metric-item"><strong>3</strong><span>Role-based workspaces</span></div><div class="metric-divider"></div><div class="metric-item"><strong>7</strong><span>Campus service categories</span></div><div class="metric-divider"></div><div class="metric-item"><strong>5</strong><span>Clear request status stages</span></div></section>
+
+    <section id="roles" class="landing-section roles-section"><div class="landing-section-heading"><p class="eyebrow">ONE CAMPUS, THREE PERSPECTIVES</p><h2>Made for the people who keep campus moving.</h2><p>Each account sees the tools and requests relevant to its role.</p></div><div class="role-card-grid"><article class="role-card"><span class="role-card-mark role-student-mark">S</span><p class="eyebrow">STUDENT</p><h3>Raise an issue. Stay in the know.</h3><ul><li>Submit campus complaints</li><li>Track request status and updates</li><li>Manage your profile</li></ul><a href="/register" data-route="/register" class="role-link">Create a student account <span>→</span></a></article><article class="role-card"><span class="role-card-mark role-staff-mark">F</span><p class="eyebrow">STAFF</p><h3>Keep assigned work moving.</h3><ul><li>View assigned complaints</li><li>Update status and progress</li><li>Review request details</li></ul><a href="/login" data-route="/login" class="role-link">Sign in to staff workspace <span>→</span></a></article><article class="role-card"><span class="role-card-mark role-admin-mark">A</span><p class="eyebrow">ADMIN</p><h3>See the full campus picture.</h3><ul><li>Manage users and complaints</li><li>Assign requests to staff</li><li>Review service analytics</li></ul><a href="/login" data-route="/login" class="role-link">Sign in to admin workspace <span>→</span></a></article></div></section>
+
+    <section id="contact" class="landing-cta"><div><p class="eyebrow">YOUR CAMPUS, YOUR VOICE</p><h2>Have a campus issue?</h2><p>Let Smart Campus help you get it resolved.</p></div><a class="btn landing-cta-btn" href="/register" data-route="/register">Get started <span aria-hidden="true">→</span></a></section>
+    <footer class="landing-footer"><a class="brand-lockup landing-brand" href="/" data-route="/" aria-label="Smart Campus home"><span class="brand-mark" aria-hidden="true">SC</span><span class="brand-copy"><strong>Smart Campus</strong><small>Complaint &amp; Service Management Portal</small></span></a><nav aria-label="Footer navigation"><a href="/" data-route="/">Home</a><a href="#features">Features</a><a href="#how-it-works">How it works</a><a href="/login" data-route="/login">Sign in</a><a href="#contact">Contact</a></nav><span class="footer-copyright">© 2026 Smart Campus</span></footer>
+  </main>
+
+  <main id="auth-view" class="auth-shell hidden">
+    <section class="auth-story" aria-labelledby="auth-story-title">
+      <div class="auth-story-top">
+        <a class="brand-lockup" href="/" aria-label="Smart Campus home">
+          <span class="brand-mark" aria-hidden="true">SC</span>
+          <span class="brand-copy"><strong>Smart Campus</strong><small>Service portal</small></span>
+        </a>
+        <span class="story-kicker"><span class="live-dot"></span> CAMPUS SERVICES, CONNECTED</span>
+      </div>
+
+      <div class="auth-story-copy">
+        <p class="eyebrow">A better campus starts here</p>
+        <h1 id="auth-story-title">Make campus better, one request at a time.</h1>
+        <p class="story-description">Report campus issues, track service requests and stay updated from one clear, dependable place.</p>
+      </div>
+
+      <div class="campus-visual" aria-hidden="true">
+        <div class="visual-orbit orbit-one"></div>
+        <div class="visual-orbit orbit-two"></div>
+        <div class="visual-campus">
+          <div class="campus-roof"></div>
+          <div class="campus-building"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <div class="campus-base"></div>
+          <div class="campus-tree tree-left"></div><div class="campus-tree tree-right"></div>
+        </div>
+        <div class="visual-ticket ticket-one"><span class="ticket-icon">✓</span><span><b>Request received</b><small>Campus services</small></span></div>
+        <div class="visual-ticket ticket-two"><span class="ticket-icon ticket-blue">↗</span><span><b>Progress updated</b><small>Just now</small></span></div>
+        <span class="visual-spark spark-one"></span><span class="visual-spark spark-two"></span>
+      </div>
+
+      <ul class="benefit-list">
+        <li><span class="benefit-icon">01</span><span><b>Easy issue reporting</b><small>Send the right details in a few steps</small></span></li>
+        <li><span class="benefit-icon">02</span><span><b>Clear status tracking</b><small>Know what is happening with every request</small></span></li>
+        <li><span class="benefit-icon">03</span><span><b>Faster campus support</b><small>Keep students and service teams in sync</small></span></li>
+      </ul>
+      <p class="story-footer">A more responsive campus, together.</p>
+    </section>
+
+    <section class="auth-side" aria-label="Account access">
+      <div class="auth-card">
+        <div class="mobile-brand brand-lockup">
+          <span class="brand-mark" aria-hidden="true">SC</span>
+          <span class="brand-copy"><strong>Smart Campus</strong><small>Service portal</small></span>
+        </div>
+        <div class="auth-heading">
+          <p class="eyebrow">WELCOME TO SMART CAMPUS</p>
+          <h2>Good to have you here.</h2>
+          <p>Sign in to manage your campus requests.</p>
+        </div>
+
+        <div class="segmented" role="tablist" aria-label="Account access options">
+          <button id="tab-login-btn" class="seg-btn active" type="button" role="tab" aria-controls="login-form" aria-selected="true">Sign in</button>
+          <button id="tab-register-btn" class="seg-btn" type="button" role="tab" aria-controls="register-form" aria-selected="false">Create account</button>
+        </div>
+
+        <form id="login-form" class="form-stack">
+          <div class="field">
+            <label for="login-email">Campus email</label>
+            <div class="input-wrap"><span class="field-glyph" aria-hidden="true">@</span><input id="login-email" type="email" placeholder="you@campus.edu" required autocomplete="email" /></div>
+          </div>
+          <div class="field">
+            <label for="login-password">Password</label>
+            <div class="input-wrap"><span class="field-glyph lock-glyph" aria-hidden="true">◆</span><input id="login-password" type="password" placeholder="Enter your password" required autocomplete="current-password" /><button class="password-toggle" type="button" data-password-toggle="login-password" aria-label="Show password">Show</button></div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full auth-submit"><span>Sign in</span><span class="button-arrow" aria-hidden="true">→</span></button>
+          <p class="form-footnote">Use your campus account to continue securely.</p>
+        </form>
+
+        <form id="register-form" class="form-stack hidden">
+          <div class="field">
+            <label for="reg-name">Full name</label>
+            <div class="input-wrap"><span class="field-glyph" aria-hidden="true">A</span><input id="reg-name" type="text" placeholder="e.g. Aarav Sharma" required minlength="2" maxlength="80" autocomplete="name" /></div>
+          </div>
+          <div class="field">
+            <label for="reg-email">Campus email</label>
+            <div class="input-wrap"><span class="field-glyph" aria-hidden="true">@</span><input id="reg-email" type="email" placeholder="student@campus.edu" required autocomplete="email" /></div>
+          </div>
+          <div class="field">
+            <label for="reg-department">Department <span class="optional-label">Optional</span></label>
+            <div class="input-wrap"><span class="field-glyph" aria-hidden="true">⌂</span><input id="reg-department" type="text" placeholder="e.g. Computer Science" maxlength="80" autocomplete="organization-title" /></div>
+          </div>
+          <div class="field">
+            <label for="reg-password">Password</label>
+            <div class="input-wrap"><span class="field-glyph lock-glyph" aria-hidden="true">◆</span><input id="reg-password" type="password" placeholder="At least 6 characters" required minlength="6" autocomplete="new-password" /><button class="password-toggle" type="button" data-password-toggle="reg-password" aria-label="Show password">Show</button></div>
+            <div id="register-password-strength" class="password-strength" aria-live="polite"><span></span><span></span><span></span><small>Use at least 6 characters</small></div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full auth-submit"><span>Create student account</span><span class="button-arrow" aria-hidden="true">→</span></button>
+          <p class="form-footnote">New public accounts are registered with the student role.</p>
+        </form>
+
+        <details class="demo-disclosure">
+          <summary><span class="demo-summary-icon" aria-hidden="true">i</span> Demo accounts <span class="demo-summary-note">for seeded environments</span></summary>
+          <div class="demo-content">
+            <p>These accounts are available after running the seed script.</p>
+            <p><strong>Student</strong> aarav.student@campus.edu <span class="demo-separator">·</span> <strong>Staff</strong> rajesh.staff@campus.edu</p>
+            <p><strong>Admin</strong> admin@campus.edu <span class="demo-separator">·</span> <strong>Password</strong> Password@123</p>
+          </div>
+        </details>
+        <p class="auth-legal">By continuing, you agree to use the portal responsibly and keep your account secure.</p>
+      </div>
+      <div class="auth-side-footer"><span>Smart Campus</span><span>Complaint &amp; Service Management Portal</span></div>
+    </section>
+  </main>
+
+  <div id="app-view" class="app-shell hidden">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand-lockup sidebar-brand" href="/" aria-label="Smart Campus home">
+        <span class="brand-mark" aria-hidden="true">SC</span>
+        <span class="brand-copy"><strong>Smart Campus</strong><small>Service portal</small></span>
+      </a>
+      <div class="sidebar-section-label">WORKSPACE</div>
+      <nav class="sidebar-nav" aria-label="Primary navigation">
+        <button id="nav-profile" class="nav-btn active" type="button"><span class="nav-icon" aria-hidden="true">◫</span><span>Dashboard</span></button>
+        <button id="nav-complaints" class="nav-btn" type="button"><span class="nav-icon" aria-hidden="true">▤</span><span>My complaints</span></button>
+        <button id="nav-create-complaint" class="nav-btn" type="button"><span class="nav-icon" aria-hidden="true">＋</span><span>Create complaint</span></button>
+        <button id="nav-users" class="nav-btn hidden" type="button"><span class="nav-icon" aria-hidden="true">♙</span><span>Users</span></button>
+        <button id="nav-staff" class="nav-btn hidden" type="button"><span class="nav-icon" aria-hidden="true">⚒</span><span>Staff</span></button>
+        <button id="nav-admin" class="nav-btn hidden" type="button"><span class="nav-icon" aria-hidden="true">▥</span><span>Reports</span></button>
+        <button id="nav-profile-page" class="nav-btn" type="button"><span class="nav-icon" aria-hidden="true">◎</span><span>Profile</span></button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-help"><span class="help-icon" aria-hidden="true">?</span><div><strong>Need a hand?</strong><small>Submit a request and our team will help.</small></div></div>
+      <div class="sidebar-footer"><span class="campus-status"><i></i> Campus services online</span><span>Smart Campus Portal <span id="sidebar-year"></span></span></div>
+    </aside>
+
+    <div class="app-content">
+      <header class="topbar">
+        <div class="topbar-leading"><button id="mobile-nav-toggle" class="mobile-nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button><div class="topbar-context"><span class="context-label">CAMPUS SERVICES</span><span class="context-divider">/</span><span id="topbar-section">Dashboard</span></div></div>
+        <div class="topbar-actions">
+          <button id="topbar-search-btn" class="topbar-search" type="button" aria-label="Go to complaint search"><span aria-hidden="true">⌕</span><span>Search requests</span><kbd>Enter</kbd></button>
+          <button id="notification-btn" class="icon-button notification-button" type="button" aria-label="Notifications"><span aria-hidden="true">♧</span><i></i></button>
+          <button id="header-profile-btn" class="topbar-user" type="button" aria-label="Open profile">
+            <div id="header-avatar" class="avatar small">U</div>
+            <div class="topbar-user-meta"><span id="header-name" class="topbar-name">User</span><span id="header-role" class="role-badge role-student">STUDENT</span></div>
+          </button>
+          <button id="logout-btn" class="btn btn-ghost btn-sm logout-button" type="button"><span aria-hidden="true">↪</span> Log out</button>
+        </div>
+      </header>
+
+      <main class="container">
+        <section id="panel-profile" class="panel">
+          <div class="page-head dashboard-head">
+            <div><p class="eyebrow">YOUR CAMPUS, AT A GLANCE</p><h1 id="welcome-heading">Good morning</h1><p id="welcome-subtitle" class="muted">Here's what's happening with your campus requests.</p></div>
+            <button id="report-issue-btn" class="btn btn-primary report-button" type="button"><span class="plus-mark" aria-hidden="true">+</span> Report an issue</button>
+          </div>
+
+          <div class="profile-hero card">
+            <div id="profile-avatar" class="avatar large">U</div>
+            <div class="profile-hero-info">
+              <div class="profile-name-row"><h2 id="profile-name">Your profile</h2><span id="profile-role-badge" class="role-badge role-student">STUDENT</span></div>
+              <p id="profile-email" class="muted">Your campus account details</p>
+              <div class="meta-pills">
+                <span class="meta-pill">Department <strong id="profile-department">-</strong></span>
+                <span class="meta-pill">Member since <strong id="profile-created">-</strong></span>
+                <span class="meta-pill profile-id-pill">Account ID <code id="profile-id">-</code></span>
+                <span class="meta-pill profile-id-pill">Updated <strong id="profile-updated">-</strong></span>
+              </div>
+            </div>
+            <button id="refresh-profile-btn" class="btn btn-secondary btn-sm refresh-button" type="button"><span aria-hidden="true">↻</span> Refresh</button>
+          </div>
+
+          <div class="stats-grid" id="profile-stats-grid">
+            <div class="stat-card card stat-accent-blue"><span class="stat-icon" aria-hidden="true">▤</span><span class="stat-label" id="stat-label-1">Total requests</span><strong class="stat-value" id="stat-value-1">0</strong><span class="stat-caption">All time</span></div>
+            <div class="stat-card card stat-accent-amber"><span class="stat-icon" aria-hidden="true">◷</span><span class="stat-label" id="stat-label-2">Pending</span><strong class="stat-value" id="stat-value-2">0</strong><span class="stat-caption">Awaiting action</span></div>
+            <div class="stat-card card stat-accent-violet"><span class="stat-icon" aria-hidden="true">↗</span><span class="stat-label" id="stat-label-3">In progress</span><strong class="stat-value" id="stat-value-3">0</strong><span class="stat-caption">Being handled</span></div>
+            <div class="stat-card card stat-accent-green"><span class="stat-icon" aria-hidden="true">✓</span><span class="stat-label" id="stat-label-4">Resolved</span><strong class="stat-value" id="stat-value-4">0</strong><span class="stat-caption">Completed requests</span></div>
+          </div>
+
+          <div class="section-heading"><div><p class="eyebrow">LATEST ACTIVITY</p><h2>Recent complaints</h2></div><button id="view-all-complaints-btn" class="text-button" type="button">View all <span aria-hidden="true">→</span></button></div>
+          <div id="overview-complaints" class="overview-complaints"><div class="card empty-state">Your recent requests will appear here.</div></div>
+
+          <div class="section-heading account-section-heading"><div><p class="eyebrow">ACCOUNT SETTINGS</p><h2>Profile and security</h2></div></div>
+          <div class="two-col-grid">
+            <div class="card settings-card"><div class="card-title-row"><span class="settings-icon" aria-hidden="true">◎</span><div><h3>Edit profile</h3><p class="muted">Update your name or department.</p></div></div>
+              <form id="update-profile-form" class="form-stack">
+                <div class="field"><label for="edit-name">Full name</label><input id="edit-name" type="text" required minlength="2" maxlength="80" /></div>
+                <div class="field"><label for="edit-department">Department</label><input id="edit-department" type="text" maxlength="80" /></div>
+                <button type="submit" class="btn btn-secondary">Save changes</button>
+              </form>
+            </div>
+            <div class="card settings-card"><div class="card-title-row"><span class="settings-icon" aria-hidden="true">⌑</span><div><h3>Change password</h3><p class="muted">Confirm your current password to continue.</p></div></div>
+              <form id="change-password-form" class="form-stack">
+                <div class="field"><label for="current-password">Current password</label><input id="current-password" type="password" required autocomplete="current-password" /></div>
+                <div class="field"><label for="new-password">New password</label><input id="new-password" type="password" required minlength="6" autocomplete="new-password" /></div>
+                <div class="field"><label for="confirm-new-password">Confirm new password</label><input id="confirm-new-password" type="password" required minlength="6" autocomplete="new-password" /></div>
+                <button type="submit" class="btn btn-secondary">Update password</button>
+              </form>
+            </div>
+          </div>
+          <details class="danger-disclosure"><summary>Account deletion <span>Manage permanently deleting your account</span></summary><div class="card danger-card"><div><h3>Delete account</h3><p class="muted">This permanently removes your account. Enter your current password to confirm.</p></div><form id="delete-account-form" class="danger-form"><input id="delete-password" type="password" placeholder="Current password" required autocomplete="current-password" /><button type="submit" class="btn btn-danger">Delete my account</button></form></div></details>
+        </section>
+
+        <section id="panel-complaints" class="panel hidden">
+          <div class="page-head"><div><p class="eyebrow">CAMPUS SERVICE REQUESTS</p><h1 id="complaints-heading">My complaints</h1><p class="muted" id="complaints-subheading">Submit, search, filter, and track campus issues.</p></div><button id="toggle-complaint-form-btn" class="btn btn-primary" type="button"><span class="plus-mark" aria-hidden="true">+</span> New complaint</button></div>
+
+          <div id="new-complaint-card" class="card new-complaint-card hidden">
+            <div class="card-head-row"><div><p class="eyebrow">REQUEST DETAILS</p><h2 id="complaint-form-title">Report a campus issue</h2></div><button id="cancel-complaint-form-btn" class="btn btn-ghost btn-sm" type="button">Cancel</button></div>
+            <form id="complaint-form" class="form-grid">
+              <input id="editing-complaint-id" type="hidden" />
+              <div class="field span-2"><label for="comp-title">Issue title</label><input id="comp-title" type="text" placeholder="e.g. Air conditioning not working in Lab 204" required minlength="5" maxlength="120" /></div>
+              <div class="field"><label for="comp-category">Category</label><select id="comp-category" required><option value="Electrical">Electrical</option><option value="Wi-Fi/Internet">Wi-Fi / Internet</option><option value="Classroom">Classroom</option><option value="Hostel">Hostel</option><option value="Cleaning">Cleaning</option><option value="Library">Library</option><option value="Other">Other</option></select></div>
+              <div class="field"><label for="comp-priority">Priority</label><select id="comp-priority" required><option value="Low">Low</option><option value="Medium" selected>Medium</option><option value="High">High</option><option value="Emergency">Emergency</option></select></div>
+              <div class="field span-2"><label for="comp-location">Location</label><input id="comp-location" type="text" placeholder="Building, room, or campus area" required maxlength="120" /></div>
+              <div class="field span-2"><div class="label-row"><label for="comp-description">Description</label><span id="description-counter" class="character-count">0 / 1500</span></div><textarea id="comp-description" rows="5" placeholder="Tell us what happened and include any details that may help our team." required minlength="10" maxlength="1500"></textarea></div>
+              <div class="span-2 form-actions"><button id="submit-complaint-btn" type="submit" class="btn btn-primary">Submit complaint</button><button id="cancel-complaint-secondary-btn" type="button" class="btn btn-ghost">Cancel</button></div>
+            </form>
+          </div>
+
+          <form id="filter-form" class="card filter-bar">
+            <div class="search-field"><span aria-hidden="true">⌕</span><input id="filter-search" type="search" aria-label="Search complaints" placeholder="Search title, description, or location" /></div>
+            <select id="filter-category" aria-label="Filter by category"><option value="">All categories</option><option value="Electrical">Electrical</option><option value="Wi-Fi/Internet">Wi-Fi / Internet</option><option value="Classroom">Classroom</option><option value="Hostel">Hostel</option><option value="Cleaning">Cleaning</option><option value="Library">Library</option><option value="Other">Other</option></select>
+            <select id="filter-status" aria-label="Filter by status"><option value="">All statuses</option><option value="Pending">Pending</option><option value="Assigned">Assigned</option><option value="In Progress">In progress</option><option value="Resolved">Resolved</option><option value="Rejected">Rejected</option></select>
+            <select id="filter-priority" aria-label="Filter by priority"><option value="">All priorities</option><option value="Low">Low</option><option value="Medium">Medium</option><option value="High">High</option><option value="Emergency">Emergency</option></select>
+            <select id="filter-sort" aria-label="Sort by date"><option value="desc">Newest first</option><option value="asc">Oldest first</option></select>
+            <label class="date-filter"><span>From</span><input id="filter-start-date" type="date" aria-label="Start date" /></label>
+            <label class="date-filter"><span>To</span><input id="filter-end-date" type="date" aria-label="End date" /></label>
+            <button type="submit" class="btn btn-secondary btn-sm">Apply filters</button><button id="reset-filters-btn" type="button" class="btn btn-ghost btn-sm">Reset</button>
+          </form>
+          <div id="complaints-list" class="complaints-list"></div>
+        </section>
+
+        <section id="panel-admin" class="panel hidden">
+          <div class="page-head"><div><p class="eyebrow">CAMPUS OPERATIONS</p><h1>Welcome back, Admin</h1><p class="muted">Monitor campus services, complaints, users, and overall system activity.</p></div><button id="refresh-admin-btn" class="btn btn-secondary btn-sm" type="button"><span aria-hidden="true">↻</span> Refresh data</button></div>
+          <div class="stats-grid admin-stats-grid">
+            <div class="stat-card card stat-accent-blue"><span class="stat-icon" aria-hidden="true">♙</span><span class="stat-label">Total students</span><strong class="stat-value" id="adm-students">0</strong></div>
+            <div class="stat-card card stat-accent-green"><span class="stat-icon" aria-hidden="true">⚒</span><span class="stat-label">Total staff</span><strong class="stat-value" id="adm-staff">0</strong></div>
+            <div class="stat-card card stat-accent-blue"><span class="stat-icon" aria-hidden="true">▤</span><span class="stat-label">Total complaints</span><strong class="stat-value" id="adm-total">0</strong></div>
+            <div class="stat-card card stat-accent-amber"><span class="stat-icon" aria-hidden="true">◷</span><span class="stat-label">Pending</span><strong class="stat-value" id="adm-pending">0</strong></div>
+            <div class="stat-card card stat-accent-violet"><span class="stat-icon" aria-hidden="true">↗</span><span class="stat-label">In progress</span><strong class="stat-value" id="adm-progress">0</strong></div>
+            <div class="stat-card card stat-accent-green"><span class="stat-icon" aria-hidden="true">✓</span><span class="stat-label">Resolved</span><strong class="stat-value" id="adm-resolved">0</strong></div>
+            <div class="stat-card card stat-accent-blue"><span class="stat-icon" aria-hidden="true">◎</span><span class="stat-label">Total users</span><strong class="stat-value" id="adm-users">0</strong></div>
+          </div>
+          <div class="admin-overview-grid"><div class="card analytics-card"><div class="card-title-row"><span class="settings-icon" aria-hidden="true">▥</span><div><h2>Requests by category</h2><p class="muted">Current distribution across campus services.</p></div></div><div id="category-bars" class="bars-list"></div></div>
+            <div class="card admin-note-card"><p class="eyebrow">OPERATIONS OVERVIEW</p><h2>Keep campus moving.</h2><p class="muted">Review request patterns, coordinate staff assignments, and keep the community informed.</p><span class="admin-note-mark" aria-hidden="true">SC</span></div></div>
+          <div class="card analytics-card priority-card"><div class="card-title-row"><span class="settings-icon" aria-hidden="true">⚑</span><div><h2>Priority distribution</h2><p class="muted">Requests by reported urgency.</p></div></div><div id="priority-bars" class="bars-list"></div></div>
+          <div class="card analytics-card status-card"><div class="card-title-row"><span class="settings-icon" aria-hidden="true">◌</span><div><h2>Complaint status</h2><p class="muted">Requests at each workflow stage.</p></div></div><div id="status-bars" class="bars-list"></div></div>
+          <div class="card admin-recent-card"><div class="card-title-row"><span class="settings-icon" aria-hidden="true">◷</span><div><h2>Recent requests</h2><p class="muted">The latest service activity across campus.</p></div></div><div id="admin-recent-complaints" class="admin-recent-list"><div class="empty-state">Recent requests will appear here.</div></div></div>
+          <div class="card directory-card" id="admin-users-section"><div class="card-head-row"><div><p class="eyebrow">ACCESS MANAGEMENT</p><h2>Registered users</h2></div><div class="user-directory-tools"><label class="admin-user-search"><span aria-hidden="true">⌕</span><input id="admin-user-search" type="search" placeholder="Search users" aria-label="Search users" /></label><label class="role-filter-label" for="admin-user-role-filter">Show <select id="admin-user-role-filter" class="inline-select"><option value="">All roles</option><option value="STUDENT">STUDENTS</option><option value="STAFF">STAFF</option><option value="ADMIN">ADMINS</option></select></label></div></div>
+            <div class="table-wrap"><table class="data-table"><thead><tr><th>Name</th><th>Email</th><th>Department</th><th>Assigned complaints</th><th>Joined</th><th>Role</th><th>Actions</th></tr></thead><tbody id="admin-users-tbody"></tbody></table></div>
+          </div>
+        </section>
+        <section id="panel-detail" class="panel hidden">
+          <div class="page-head"><div><p class="eyebrow">COMPLAINT WORKFLOW</p><h1 id="detail-page-title">Complaint details</h1><p class="muted">Review the request and its progress.</p></div><button id="detail-back-btn" class="btn btn-secondary" type="button">← Back to complaints</button></div>
+          <div id="detail-page-body" class="detail-page-body"><div class="card loading-card"><span class="spinner" aria-hidden="true"></span> Loading complaint details…</div></div>
+        </section>
+      </main>
+      <footer class="app-footer"><span>Smart Campus Complaint &amp; Service Management</span><span>Built for a more responsive campus</span></footer>
+    </div>
+  </div>
+
+  <button id="sidebar-backdrop" class="sidebar-backdrop" type="button" aria-label="Close navigation"></button>
+  <main id="access-denied-view" class="route-message hidden"><div class="route-message-card"><span class="route-message-code">403</span><p class="eyebrow">ACCESS CONTROL</p><h1>This workspace is not available to your role.</h1><p class="muted">Sign in with an account that has access, or return to your dashboard.</p><div class="route-message-actions"><a class="btn btn-primary" href="/dashboard" data-route="/dashboard">Go to dashboard</a><a class="btn btn-secondary" href="/" data-route="/">Back to home</a></div></div></main>
+  <main id="not-found-view" class="route-message hidden"><div class="route-message-card"><span class="route-message-code">404</span><p class="eyebrow">PAGE NOT FOUND</p><h1>We couldn’t find that page.</h1><p class="muted">The link may be out of date. Head back to Smart Campus and continue from there.</p><div class="route-message-actions"><a class="btn btn-primary" href="/" data-route="/">Back to home</a></div></div></main>
+  <div id="detail-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card"><div class="card-head-row"><div><p class="eyebrow">REQUEST DETAILS</p><h2 id="modal-title">Complaint details</h2></div><button id="close-modal-btn" class="btn btn-ghost btn-sm" type="button" aria-label="Close complaint details">Close</button></div><div id="modal-body"></div></div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

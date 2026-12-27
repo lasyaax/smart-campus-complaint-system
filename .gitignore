@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Local environment secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# Generated test/build output
+coverage/
+
+# PowerShell module cache created in the workspace
+/Microsoft/
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
